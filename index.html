@@ -2,196 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALL AI TOOLS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Galaxy - Discover AI Tools</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f6f2ff;color:#242044}
-header{
- background:linear-gradient(120deg,#642ce8,#e43d9c,#ff9b42);
- color:white;text-align:center;padding:35px 15px 28px
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090914;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302744}
+.logo{font-size:25px;font-weight:bold;color:#bd91ff}
+nav a{color:#fff;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:75px 15px;background:radial-gradient(ellipse at top,#49236f,#090914 72%)}
+.hero h1{font-size:clamp(35px,6vw,58px)}
+.hero h1 span{color:#c49aff}
+.hero p{color:#bbb;margin:18px}
+.search{width:min(650px,95%);padding:17px;border:1px solid #8256b5;background:#191429;color:white;border-radius:12px;font-size:16px;margin-top:18px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:25px 12px}
+button{background:#211a35;color:white;border:1px solid #594274;padding:11px 16px;border-radius:9px;cursor:pointer}
+button.active,button:hover{background:#824bc8}
+main{padding:25px 6% 60px}
+.heading{font-size:27px}
+.info{color:#c6b5dc;margin:18px 0 24px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#211a35,#11101c);border:1px solid #382b4e;border-radius:16px;padding:21px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#b58aff}
+.icon{font-size:32px;margin-bottom:14px}
+.card h3{margin-bottom:10px}
+.card p{font-size:14px;line-height:1.6;color:#bbb;min-height:60px}
+.tag{display:block;color:#c49aff;font-size:12px;margin:14px 0}
+.visit{display:block;background:#824bc8;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:9px}
+.visit:hover{background:#a36be9}
+.pages{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px}
+.message{text-align:center;padding:45px 15px;color:#c7a5ff;line-height:1.8}
+footer{text-align:center;padding:35px;color:#aaa;border-top:1px solid #302744}
+@media(max-width:600px){
+header{padding:17px 4%}
+nav a{margin-left:9px;font-size:13px}
+main{padding:22px 4%}
 }
-header h1{font-size:34px;margin:5px}
-header p{font-size:15px}
-.search{
- width:95%;max-width:600px;padding:16px;
- border:0;border-radius:30px;font-size:16px;
- margin-top:15px;outline:none
-}
-.stats{padding:15px;text-align:center;font-weight:bold}
-.filters{
- display:flex;gap:9px;overflow-x:auto;padding:12px;
- background:white;position:sticky;top:0;z-index:2
-}
-.filters button{
- border:0;padding:11px 17px;border-radius:25px;
- background:#eee6ff;color:#6031c5;white-space:nowrap
-}
-.filters button.active{background:#6836dd;color:white}
-main{padding:18px;max-width:1150px;margin:auto}
-#tools{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px
-}
-.card{
- background:white;padding:19px;border-radius:17px;
- box-shadow:0 3px 12px #ded6ef
-}
-.card h3{color:#6733ce;margin:10px 0}
-.card p{font-size:14px;color:#666;min-height:40px;line-height:1.5}
-.tag{font-size:12px;color:#e34c9e;font-weight:bold}
-.price{font-size:12px;background:#eee8ff;padding:6px 10px;border-radius:15px}
-.card a{
- display:inline-block;margin-top:15px;
- background:linear-gradient(90deg,#6733df,#df42a0);
- color:white;text-decoration:none;padding:11px 18px;
- border-radius:22px
-}
-#status{text-align:center;padding:25px}
-footer{text-align:center;background:#251d43;color:white;padding:25px;margin-top:35px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🌈 ALL AI TOOLS</h1>
-<p>Discover 300+ AI Tools in One Place</p>
-<input id="search" class="search"
-placeholder="🔍 Search AI tools...">
+ <div class="logo">✦ AI GALAXY</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#tools">Explore</a>
+ </nav>
 </header>
 
-<div class="stats" id="stats">Loading AI tools...</div>
+<section class="hero">
+ <h1>Discover <span>3000+ AI Tools</span></h1>
+ <p>Find the perfect AI tool for every task.</p>
+ <input id="search" class="search"
+ placeholder="🔍 Search AI tools by name or category...">
+</section>
 
-<div class="filters" id="filters">
-<button class="active" data-category="All">All Tools</button>
-</div>
+<div class="filters" id="filters"></div>
 
-<main>
-<h2>🚀 Explore AI Tools</h2>
-<div id="status">Loading directory...</div>
-<div id="tools"></div>
+<main id="tools">
+ <h2 class="heading">🚀 Explore AI Tools</h2>
+ <div class="info" id="info">Loading database...</div>
+ <div class="tools" id="list">
+  <div class="message">Loading AI tools...</div>
+ </div>
+ <div class="pages" id="pages"></div>
 </main>
 
 <footer>
-<h2>🌈 ALL AI TOOLS</h2>
-<p>Discover. Explore. Create.</p>
-<p>© 2026 ALL AI TOOLS</p>
-<p>Dataset credit: AutoVenture</p>
-<a href="https://autoventure.live"
-style="color:white">Dataset source</a>
+ <h2 style="color:#bd91ff">✦ AI GALAXY</h2>
+ <p style="margin:12px">Your Ultimate AI Discovery Platform</p>
+ <p>© 2026 AI Galaxy</p>
+ <p style="margin-top:12px;font-size:12px">
+ Dataset credit: AIToolBuzz. CC BY 4.0.
+ </p>
 </footer>
 
 <script>
-const DATA_URL =
-"https://raw.githubusercontent.com/autoventure-projects/ai-tools-dataset/main/ai-tools.json";
-
+const PAGE_SIZE=24;
 let allTools=[];
-let selectedCategory="All";
+let filtered=[];
+let activeCategory="All";
+let currentPage=1;
 
-const toolsBox=document.getElementById("tools");
-const statusBox=document.getElementById("status");
-const searchBox=document.getElementById("search");
+const $=id=>document.getElementById(id);
 
-function safeText(value){
- return String(value||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- })[c]);
+function clean(value){
+ return String(value??"").trim();
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+// CSV parser supporting quoted commas and multiline descriptions
+function parseCSV(input){
+ const rows=[];
+ let row=[],value="",quoted=false;
+
+ for(let i=0;i<input.length;i++){
+  const c=input[i];
+
+  if(c==='"'){
+   if(quoted&&input[i+1]==='"'){
+    value+='"';i++;
+   }else quoted=!quoted;
+  }else if(c===","&&!quoted){
+   row.push(value);value="";
+  }else if((c==="\n"||c==="\r")&&!quoted){
+   if(c==="\r"&&input[i+1]==="\n")i++;
+   row.push(value);
+   if(row.some(x=>clean(x)))rows.push(row);
+   row=[];value="";
+  }else{
+   value+=c;
+  }
+ }
+ row.push(value);
+ if(row.some(x=>clean(x)))rows.push(row);
+ return rows;
+}
+
+function getField(row,headers,names){
+ const index=headers.findIndex(h=>names.includes(h));
+ return index<0?"":clean(row[index]);
 }
 
 function validURL(value){
  try{
   const u=new URL(value);
-  return u.protocol==="https:"||u.protocol==="http:";
- }catch(e){return false}
+  if(u.protocol!=="https:"&&u.protocol!=="http:")return "";
+  return u.href;
+ }catch(e){return ""}
+}
+
+function iconFor(category){
+ const c=category.toLowerCase();
+ if(/image|photo|art/.test(c))return "🎨";
+ if(/video|film/.test(c))return "🎬";
+ if(/audio|voice|music|speech/.test(c))return "🎧";
+ if(/code|developer|program/.test(c))return "💻";
+ if(/writing|content/.test(c))return "✍️";
+ if(/research|search/.test(c))return "🔎";
+ if(/business|marketing|sales/.test(c))return "📈";
+ if(/education|learning/.test(c))return "📚";
+ if(/design/.test(c))return "✨";
+ return "🤖";
+}
+
+function loadRows(rows){
+ if(rows.length<2)throw Error("CSV has no tool records.");
+
+ const headers=rows[0].map(h=>
+  clean(h).toLowerCase().replace(/^\uFEFF/,"")
+ );
+
+ const tools=rows.slice(1).map(r=>{
+  const name=getField(r,headers,["name","tool name","title"]);
+  const website=getField(r,headers,["website","website url","official website","url"]);
+  const description=getField(r,headers,["short description","description","desc","primary task"]);
+  const category=getField(r,headers,["category","categories","functional domain"])||"Other";
+  const status=getField(r,headers,["website status","status"]).toLowerCase();
+  const url=validURL(website);
+
+  if(!name||!url)return null;
+  if(/error|inactive|dead|expired|broken/.test(status))return null;
+
+  return {
+   name,website:url,description:description||"Explore this AI tool.",
+   category,icon:iconFor(category)
+  };
+ }).filter(Boolean);
+
+ const seen=new Set();
+ allTools=tools.filter(t=>{
+  const key=t.name.toLowerCase();
+  if(seen.has(key))return false;
+  seen.add(key);
+  return true;
+ });
+
+ if(!allTools.length){
+  throw Error("No usable website links found. Check CSV column names.");
+ }
+}
+
+function drawCategories(){
+ const cats=["All",...new Set(allTools.map(t=>t.category))].sort((a,b)=>{
+  if(a==="All")return -1;
+  return a.localeCompare(b);
+ });
+
+ $("filters").innerHTML=cats.map(c=>
+ `<button class="${activeCategory===c?'active':''}"
+ data-category="${escapeHTML(c)}">${escapeHTML(c)}</button>`
+ ).join("");
+
+ document.querySelectorAll("[data-category]").forEach(b=>{
+  b.onclick=()=>{
+   activeCategory=b.dataset.category;
+   currentPage=1;
+   drawCategories();
+   applyFilters();
+  };
+ });
+}
+
+function applyFilters(){
+ const query=$("search").value.toLowerCase().trim();
+
+ filtered=allTools.filter(t=>{
+  const categoryMatch=activeCategory==="All"||
+   t.category===activeCategory;
+
+  const searchMatch=
+   t.name.toLowerCase().includes(query)||
+   t.description.toLowerCase().includes(query)||
+   t.category.toLowerCase().includes(query);
+
+  return categoryMatch&&searchMatch;
+ });
+
+ currentPage=1;
+ render();
 }
 
 function render(){
- const query=searchBox.value.toLowerCase();
+ const total=filtered.length;
+ const maxPage=Math.ceil(total/PAGE_SIZE);
+ currentPage=Math.max(1,Math.min(currentPage,maxPage||1));
 
- const filtered=allTools.filter(t=>{
-  const matchCategory=selectedCategory==="All"||
-   t.category===selectedCategory;
-  const matchSearch=[
-   t.name,t.description,t.category
-  ].join(" ").toLowerCase().includes(query);
-  return matchCategory&&matchSearch;
- });
+ const start=(currentPage-1)*PAGE_SIZE;
+ const current=filtered.slice(start,start+PAGE_SIZE);
 
- document.getElementById("stats").textContent=
- filtered.length+" AI tools found • "+allTools.length+" total tools";
+ $("info").textContent=
+ `${total.toLocaleString()} matching tools | ${allTools.length.toLocaleString()} tools with website links | Page ${currentPage} of ${maxPage||1}`;
 
- toolsBox.innerHTML="";
+ $("list").innerHTML=current.length?current.map(t=>`
+ <article class="card">
+  <div class="icon">${t.icon}</div>
+  <h3>${escapeHTML(t.name)}</h3>
+  <p>${escapeHTML(t.description)}</p>
+  <span class="tag">${escapeHTML(t.category)}</span>
+  <a class="visit" href="${escapeHTML(t.website)}"
+   target="_blank" rel="noopener noreferrer">
+   Visit Official Website ↗
+  </a>
+ </article>
+ `).join(""):`<div class="message">No tools found. Try another search.</div>`;
 
- filtered.forEach(t=>{
-  if(!validURL(t.website))return;
+ let buttons="";
+ if(currentPage>1)
+  buttons+=`<button data-page="${currentPage-1}">← Previous</button>`;
 
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`
-   <span class="tag">${safeText(t.category)}</span>
-   <h3>✨ ${safeText(t.name)}</h3>
-   <p>${safeText(t.description)}</p>
-   <span class="price">${safeText(t.pricing)}</span><br>
-   <a href="${safeText(t.website)}"
-    target="_blank" rel="noopener noreferrer">
-    Visit Tool ↗
-   </a>`;
-  toolsBox.appendChild(card);
- });
+ const first=Math.max(1,currentPage-2);
+ const last=Math.min(maxPage,currentPage+2);
 
- if(!toolsBox.children.length){
-  statusBox.textContent="No tools found. Try another search.";
- }else{
-  statusBox.textContent="";
+ for(let i=first;i<=last;i++){
+  buttons+=`<button data-page="${i}"
+   class="${i===currentPage?'active':''}">${i}</button>`;
  }
-}
 
-function createFilters(){
- const categories=[
-  "All",
-  ...new Set(allTools.map(t=>t.category).filter(Boolean))
- ];
- const filters=document.getElementById("filters");
- filters.innerHTML="";
+ if(currentPage<maxPage)
+  buttons+=`<button data-page="${currentPage+1}">Next →</button>`;
 
- categories.forEach(category=>{
-  const button=document.createElement("button");
-  button.textContent=category;
-  button.dataset.category=category;
-  if(category==="All")button.classList.add("active");
+ $("pages").innerHTML=buttons;
 
-  button.onclick=()=>{
-   selectedCategory=category;
-   filters.querySelectorAll("button").forEach(b=>
-    b.classList.toggle("active",b===button)
-   );
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.onclick=()=>{
+   currentPage=Number(b.dataset.page);
    render();
+   $("tools").scrollIntoView();
   };
-  filters.appendChild(button);
  });
 }
 
-async function loadTools(){
+async function start(){
  try{
-  const response=await fetch(DATA_URL);
-  if(!response.ok)throw new Error("Dataset unavailable");
+  const response=await fetch("./data.csv");
 
-  const data=await response.json();
-  allTools=Array.isArray(data)?data:data.tools||[];
+  if(!response.ok){
+   throw Error("data.csv not found. Upload it beside index.html.");
+  }
 
-  if(!allTools.length)throw new Error("No tools found");
+  const csv=await response.text();
+  const rows=parseCSV(csv);
 
-  createFilters();
-  render();
+  loadRows(rows);
+  drawCategories();
+  applyFilters();
+
  }catch(error){
-  statusBox.innerHTML=
-   "Unable to load tools. Please check your internet connection.<br>"+
-   '<a href="https://github.com/autoventure-projects/ai-tools-dataset">Open dataset</a>';
+  $("info").textContent="Database could not load.";
+  $("list").innerHTML=`
+   <div class="message">
+    <h3>Database Loading Error</h3>
+    <p>${escapeHTML(error.message)}</p>
+    <p>Check that data.csv is in the same folder as index.html.</p>
+   </div>`;
  }
 }
 
-searchBox.addEventListener("input",render);
-loadTools();
+$("search").addEventListener("input",applyFilters);
+start();
 </script>
 </body>
 </html>
