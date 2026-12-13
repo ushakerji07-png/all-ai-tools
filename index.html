@@ -2,102 +2,196 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALL AI TOOLS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f3ff;color:#202044}
-header{background:linear-gradient(120deg,#6c35e8,#ed4da6,#ff9d45);color:white;padding:28px 16px;text-align:center}
-header h1{font-size:32px;margin:5px}
-header p{margin:10px}
-.search{width:90%;max-width:550px;padding:15px;border:0;border-radius:30px;font-size:16px;margin-top:15px}
-nav{display:flex;gap:10px;overflow-x:auto;padding:15px;background:white}
-nav button{border:0;background:#eee6ff;color:#6935d5;padding:11px 17px;border-radius:20px;white-space:nowrap}
-main{padding:20px;max-width:1100px;margin:auto}
-h2{color:#6433cc}
-#tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;padding:20px;border-radius:18px;box-shadow:0 3px 14px #ddd}
-.card h3{margin:8px 0;color:#5630ba}
-.card p{color:#666;font-size:14px;min-height:35px}
-.card a{display:inline-block;background:#713be0;color:white;text-decoration:none;padding:10px 18px;border-radius:20px}
-.tag{font-size:12px;color:#e04d9d}
-footer{text-align:center;padding:25px;background:#272044;color:white;margin-top:30px}
+body{margin:0;font-family:Arial;background:#f6f2ff;color:#242044}
+header{
+ background:linear-gradient(120deg,#642ce8,#e43d9c,#ff9b42);
+ color:white;text-align:center;padding:35px 15px 28px
+}
+header h1{font-size:34px;margin:5px}
+header p{font-size:15px}
+.search{
+ width:95%;max-width:600px;padding:16px;
+ border:0;border-radius:30px;font-size:16px;
+ margin-top:15px;outline:none
+}
+.stats{padding:15px;text-align:center;font-weight:bold}
+.filters{
+ display:flex;gap:9px;overflow-x:auto;padding:12px;
+ background:white;position:sticky;top:0;z-index:2
+}
+.filters button{
+ border:0;padding:11px 17px;border-radius:25px;
+ background:#eee6ff;color:#6031c5;white-space:nowrap
+}
+.filters button.active{background:#6836dd;color:white}
+main{padding:18px;max-width:1150px;margin:auto}
+#tools{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px
+}
+.card{
+ background:white;padding:19px;border-radius:17px;
+ box-shadow:0 3px 12px #ded6ef
+}
+.card h3{color:#6733ce;margin:10px 0}
+.card p{font-size:14px;color:#666;min-height:40px;line-height:1.5}
+.tag{font-size:12px;color:#e34c9e;font-weight:bold}
+.price{font-size:12px;background:#eee8ff;padding:6px 10px;border-radius:15px}
+.card a{
+ display:inline-block;margin-top:15px;
+ background:linear-gradient(90deg,#6733df,#df42a0);
+ color:white;text-decoration:none;padding:11px 18px;
+ border-radius:22px
+}
+#status{text-align:center;padding:25px}
+footer{text-align:center;background:#251d43;color:white;padding:25px;margin-top:35px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🌈 ALL AI TOOLS</h1>
-<p>Discover 3000+ AI Tools in One Place</p>
-<input class="search" id="search" placeholder="🔍 Search AI tools...">
+<p>Discover 300+ AI Tools in One Place</p>
+<input id="search" class="search"
+placeholder="🔍 Search AI tools...">
 </header>
 
-<nav>
-<button onclick="filterTools('All')">All Tools</button>
-<button onclick="filterTools('Image')">Image</button>
-<button onclick="filterTools('Video')">Video</button>
-<button onclick="filterTools('Writing')">Writing</button>
-<button onclick="filterTools('Coding')">Coding</button>
-<button onclick="filterTools('Music')">Music</button>
-<button onclick="filterTools('Chat')">Chat</button>
-</nav>
+<div class="stats" id="stats">Loading AI tools...</div>
+
+<div class="filters" id="filters">
+<button class="active" data-category="All">All Tools</button>
+</div>
 
 <main>
 <h2>🚀 Explore AI Tools</h2>
-<p>Find the perfect AI tool for your work.</p>
+<div id="status">Loading directory...</div>
 <div id="tools"></div>
 </main>
 
 <footer>
-<h3>🌈 ALL AI TOOLS</h3>
-<p>Your world of Artificial Intelligence</p>
+<h2>🌈 ALL AI TOOLS</h2>
+<p>Discover. Explore. Create.</p>
 <p>© 2026 ALL AI TOOLS</p>
+<p>Dataset credit: AutoVenture</p>
+<a href="https://autoventure.live"
+style="color:white">Dataset source</a>
 </footer>
 
 <script>
-const data=[
-["ChatGPT","Chat","AI chatbot and assistant.","https://chatgpt.com/"],
-["Gemini","Chat","Google AI assistant.","https://gemini.google.com/"],
-["Claude","Chat","AI assistant for writing and ideas.","https://claude.ai/"],
-["Canva","Image","Design and AI image creation.","https://www.canva.com/"],
-["Adobe Firefly","Image","AI image creation tools.","https://firefly.adobe.com/"],
-["Leonardo AI","Image","Create AI artwork.","https://leonardo.ai/"],
-["Runway","Video","AI video creation.","https://runwayml.com/"],
-["Pika","Video","AI video generation.","https://pika.art/"],
-["InVideo","Video","Create videos with AI.","https://invideo.io/"],
-["Grammarly","Writing","Writing and grammar assistant.","https://www.grammarly.com/"],
-["QuillBot","Writing","Writing and paraphrasing assistant.","https://quillbot.com/"],
-["Jasper","Writing","AI writing platform.","https://www.jasper.ai/"],
-["GitHub Copilot","Coding","AI coding assistant.","https://github.com/features/copilot"],
-["Replit","Coding","Online coding platform.","https://replit.com/"],
-["Suno","Music","AI music creation.","https://suno.com/"],
-["Udio","Music","AI music platform.","https://udio.com/"]
-];
+const DATA_URL =
+"https://raw.githubusercontent.com/autoventure-projects/ai-tools-dataset/main/ai-tools.json";
 
-function showTools(category="All",query=""){
-const list=document.getElementById("tools");
-list.innerHTML="";
-const filtered=data.filter(t=>
-(category==="All"||t[1]===category)&&
-t[0].toLowerCase().includes(query.toLowerCase())
-);
-filtered.forEach(t=>{
-list.innerHTML+=`
-<div class="card">
-<span class="tag">${t[1]}</span>
-<h3>✨ ${t[0]}</h3>
-<p>${t[2]}</p>
-<a href="${t[3]}" target="_blank" rel="noopener">Visit Tool ↗</a>
-</div>`;
-});
-if(!filtered.length)list.innerHTML="<p>No tools found.</p>";
+let allTools=[];
+let selectedCategory="All";
+
+const toolsBox=document.getElementById("tools");
+const statusBox=document.getElementById("status");
+const searchBox=document.getElementById("search");
+
+function safeText(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
 }
-function filterTools(category){
-showTools(category,document.getElementById("search").value);
+
+function validURL(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:"||u.protocol==="http:";
+ }catch(e){return false}
 }
-document.getElementById("search").addEventListener("input",e=>{
-showTools("All",e.target.value);
-});
-showTools();
+
+function render(){
+ const query=searchBox.value.toLowerCase();
+
+ const filtered=allTools.filter(t=>{
+  const matchCategory=selectedCategory==="All"||
+   t.category===selectedCategory;
+  const matchSearch=[
+   t.name,t.description,t.category
+  ].join(" ").toLowerCase().includes(query);
+  return matchCategory&&matchSearch;
+ });
+
+ document.getElementById("stats").textContent=
+ filtered.length+" AI tools found • "+allTools.length+" total tools";
+
+ toolsBox.innerHTML="";
+
+ filtered.forEach(t=>{
+  if(!validURL(t.website))return;
+
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <span class="tag">${safeText(t.category)}</span>
+   <h3>✨ ${safeText(t.name)}</h3>
+   <p>${safeText(t.description)}</p>
+   <span class="price">${safeText(t.pricing)}</span><br>
+   <a href="${safeText(t.website)}"
+    target="_blank" rel="noopener noreferrer">
+    Visit Tool ↗
+   </a>`;
+  toolsBox.appendChild(card);
+ });
+
+ if(!toolsBox.children.length){
+  statusBox.textContent="No tools found. Try another search.";
+ }else{
+  statusBox.textContent="";
+ }
+}
+
+function createFilters(){
+ const categories=[
+  "All",
+  ...new Set(allTools.map(t=>t.category).filter(Boolean))
+ ];
+ const filters=document.getElementById("filters");
+ filters.innerHTML="";
+
+ categories.forEach(category=>{
+  const button=document.createElement("button");
+  button.textContent=category;
+  button.dataset.category=category;
+  if(category==="All")button.classList.add("active");
+
+  button.onclick=()=>{
+   selectedCategory=category;
+   filters.querySelectorAll("button").forEach(b=>
+    b.classList.toggle("active",b===button)
+   );
+   render();
+  };
+  filters.appendChild(button);
+ });
+}
+
+async function loadTools(){
+ try{
+  const response=await fetch(DATA_URL);
+  if(!response.ok)throw new Error("Dataset unavailable");
+
+  const data=await response.json();
+  allTools=Array.isArray(data)?data:data.tools||[];
+
+  if(!allTools.length)throw new Error("No tools found");
+
+  createFilters();
+  render();
+ }catch(error){
+  statusBox.innerHTML=
+   "Unable to load tools. Please check your internet connection.<br>"+
+   '<a href="https://github.com/autoventure-projects/ai-tools-dataset">Open dataset</a>';
+ }
+}
+
+searchBox.addEventListener("input",render);
+loadTools();
 </script>
 </body>
 </html>
